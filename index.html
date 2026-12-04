@@ -3,67 +3,228 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Printext: Text Message Export</title>
-  <meta name="description" content="Print &amp; Save Texts to PDF. Your conversation never leaves your iPhone.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFD84D">
+  <title>Export Text Messages to PDF for Court | Printext for iPhone</title>
+  <meta name="description" content="Print text messages for court: Printext turns iMessage, SMS and WhatsApp chats into a clean PDF with the exact date, time and sender. On your iPhone. Free preview.">
+  <link rel="canonical" href="https://printext.me/">
+  <meta name="apple-itunes-app" content="app-id=6839754952">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Printext">
+  <meta property="og:url" content="https://printext.me/">
+  <meta property="og:title" content="Export Text Messages to PDF for Court | Printext">
+  <meta property="og:description" content="iMessage, SMS and WhatsApp chats to a clean PDF formatted for court use, with the exact date, time and sender. Everything stays on your iPhone.">
+  <meta property="og:image" content="https://printext.me/img/og-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Text Messages to PDF. Print, save or share in minutes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Export Text Messages to PDF for Court | Printext">
+  <meta name="twitter:description" content="iMessage, SMS and WhatsApp chats to a clean PDF formatted for court use, with the exact date, time and sender. Everything stays on your iPhone.">
+  <meta name="twitter:image" content="https://printext.me/img/og-1200x630.jpg">
+  <meta name="twitter:image:alt" content="Text Messages to PDF. Print, save or share in minutes.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Text Message Export: Printext",
+    "alternateName": "Printext",
+    "description": "Export text messages to a clean PDF you can print, file or hand to your attorney. Every message keeps its exact date, time and sender. Everything happens on your iPhone. Nothing is uploaded.",
+    "url": "https://printext.me/",
+    "image": "https://printext.me/img/og-1200x630.jpg",
+    "operatingSystem": "iOS",
+    "applicationCategory": "UtilitiesApplication",
+    "installUrl": "https://apps.apple.com/app/apple-store/id6839754952?pt=129679964&ct=printext-web&mt=8",
+    "sameAs": "https://apps.apple.com/app/id6839754952",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free download with in-app purchases"
+    }
+  }
+  </script>
   <style>
 :root {
-  --bg: #f8f7f4; --text: #1c1f23; --muted: #5c636b; --card: #ffffff;
-  --line: #e3e0d9; --accent: #2f5d8a; --accent-ink: #ffffff; --head: #1f3d5c; --head-ink: #f3f1ec;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121417; --text: #eceef0; --muted: #a3abb3; --card: #1b1f24;
-    --line: #2c323a; --accent: #8db8e3; --accent-ink: #10161d; --head: #18293a; --head-ink: #eceef0;
-  }
+  --ink: #14213D; --ink-soft: #3d4760; --paper: #FFFDF5; --card: #ffffff; --line: #eadfb8;
+  --pad-1: #FFD84D; --pad-2: #FFC21F;
+  --heavy: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--heavy); }
+a { color: inherit; text-underline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* Hero */
+.hero { background: linear-gradient(180deg, var(--pad-1) 0%, var(--pad-2) 100%); padding: 36px 0 0; overflow: hidden; }
+.hero-text { text-align: center; max-width: 720px; margin: 0 auto; }
+.app-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 18px rgba(20, 33, 61, .22); display: block; margin: 0 auto 18px; }
+.hero h1 { font-weight: 900; font-size: clamp(30px, 5.4vw, 52px); line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 14px; }
+.promise { font-size: clamp(17px, 2.2vw, 21px); font-weight: 500; line-height: 1.45; margin: 0 auto 22px; max-width: 34em; color: var(--ink-soft); }
+.badge { display: inline-block; line-height: 0; border-radius: 10px; }
+.badge img { width: 180px; height: 60px; }
+.badge:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.note { font-size: 14px; color: var(--ink-soft); margin: 10px 0 0; }
+.shots { display: flex; gap: 22px; justify-content: center; margin: 34px auto 0; padding: 0 0 0; }
+.shots img { width: 260px; border-radius: 26px 26px 0 0; box-shadow: 0 10px 30px rgba(20, 33, 61, .25); display: block; }
+.shots img:nth-child(2) { margin-top: -18px; }
+
+/* Sections */
+section { padding: 56px 0 8px; }
+h2 { font-weight: 900; font-size: clamp(26px, 3.6vw, 34px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 22px; text-align: center; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px; }
+.card h3 { font-weight: 800; font-size: 19px; line-height: 1.25; margin: 0 0 8px; }
+.card p { margin: 0; font-size: 16px; color: var(--ink-soft); }
+.card .tag { display: inline-block; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; border-radius: 8px; padding: 3px 9px; margin-bottom: 12px; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+.steps li { background: linear-gradient(180deg, #FFF3C4, #FFE9A0); border-radius: 18px; padding: 22px 20px; counter-increment: step; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--pad-1); font-weight: 900; margin-bottom: 12px; }
+.steps h3 { font-weight: 800; font-size: 19px; margin: 0 0 6px; }
+.steps p { margin: 0; font-size: 16px; color: var(--ink-soft); }
+.faq { max-width: 760px; margin: 0 auto; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; margin: 0 0 10px; }
+.faq summary { cursor: pointer; font-weight: 800; padding: 16px 30px 16px 0; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 24px; line-height: 1; font-weight: 700; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin: 0 0 16px; color: var(--ink-soft); }
+.cta { text-align: center; padding: 56px 0 48px; }
+.cta p { margin: 0 0 16px; font-weight: 700; font-size: 19px; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
+footer nav a { margin-right: 18px; font-weight: 700; color: var(--ink); }
+footer p { margin: 10px 0 0; }
+
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
 }
-a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
-header.hero { background: var(--head); color: var(--head-ink); padding: 56px 0 48px; }
-header.page { background: var(--head); color: var(--head-ink); padding: 20px 0; }
-.brand { font-size: 20px; font-weight: 700; text-decoration: none; }
-.hero h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.15; margin: 28px 0 12px; }
-.hero p { font-size: 19px; margin: 0; max-width: 34em; opacity: 0.9; }
-main { padding: 32px 0 24px; overflow-wrap: anywhere; }
-h1 { line-height: 1.2; margin: 0 0 12px; }
-h2 { font-size: 22px; margin: 36px 0 8px; }
-h3 { font-size: 18px; margin: 26px 0 4px; }
-ul, ol { padding-left: 1.4em; }
-li { margin: 4px 0; }
-.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-.links a {
-  display: inline-block; padding: 12px 20px; border-radius: 12px; background: var(--accent);
-  color: var(--accent-ink); font-weight: 600; text-decoration: none;
+@media (max-width: 700px) {
+  .hero { padding-top: 24px; }
+  .app-icon { width: 72px; height: 72px; border-radius: 17px; margin-bottom: 12px; }
+  .promise { margin-bottom: 18px; }
+  .shots { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 0 20px; margin: 26px -20px 0; scrollbar-width: none; }
+  .shots img { width: 64vw; max-width: 260px; flex: 0 0 auto; scroll-snap-align: center; border-radius: 20px 20px 0 0; }
+  .shots img:nth-child(2) { margin-top: 0; }
+  .steps { grid-template-columns: 1fr; }
+  section { padding-top: 44px; }
 }
-.muted { color: var(--muted); }
-footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
-footer a { margin-right: 18px; }
+@media (max-width: 520px) {
+  .cards { grid-template-columns: 1fr; }
+}
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <a class="brand" href="./">Printext</a>
-      <h1>Printext: Text Message Export</h1>
-      <p>Print &amp; Save Texts to PDF</p>
+      <div class="hero-text">
+        <img class="app-icon" src="img/icon-192.png" width="96" height="96" alt="Printext app icon">
+        <h1>Text Message Export: Printext</h1>
+        <p class="promise">Turn iMessage, SMS and WhatsApp chats into a clean PDF formatted for court use, with the exact date, time and sender of every message, while everything stays on your iPhone.</p>
+        <a class="badge" href="https://apps.apple.com/app/apple-store/id6839754952?pt=129679964&amp;ct=printext-web&amp;mt=8"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+        <p class="note">Free preview. Pay once per case. No weekly subscription.</p>
+      </div>
+      <div class="shots" aria-label="Screenshots">
+        <img src="img/01-hero.jpg" width="600" height="1303" fetchpriority="high" alt="A text conversation in Printext and the PDF it makes, with numbered messages, date and time, sender and an exhibit label">
+        <img src="img/02-shortcut.jpg" width="600" height="1303" loading="lazy" alt="Printext screen for importing a conversation from Messages with the Printext Shortcut on iOS 26">
+        <img src="img/03-time.jpg" width="600" height="1303" loading="lazy" alt="Printext keeps the exact date, time and sender of every message">
+      </div>
     </div>
   </header>
+
   <main>
-    <div class="wrap">
-<p>Pay once for your case. No weekly subscription. Preview free and export up to 20 messages free. Your conversation never leaves your iPhone.</p>
-<div class="links"><a href="privacy.html">Privacy Policy</a><a href="support.html">Support</a></div>
-<p class="muted">Contact: <a href="mailto:info@hemenhesap.com">info@hemenhesap.com</a></p>
+    <section aria-labelledby="why">
+      <div class="wrap">
+        <h2 id="why">Why Printext</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="tag">iOS 26</span>
+            <h3>No screenshots needed</h3>
+            <p>Pick a conversation and a period. The Printext Shortcut brings in your iMessage, SMS and RCS messages with exact timestamps.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Court</span>
+            <h3>Formatted for court use</h3>
+            <p>An exhibit label on every page, Bates numbers and &ldquo;Page X of Y&rdquo;, plus an integrity page with SHA-256 fingerprints and the full edit log.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Private</span>
+            <h3>Stays on your iPhone</h3>
+            <p>No account, no servers, no analytics. Nothing is uploaded. Your conversation never leaves your iPhone.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Fair price</span>
+            <h3>Pay once per case</h3>
+            <p>Preview the whole document free and export up to 20 messages free. No weekly subscription.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <div class="wrap">
+        <h2 id="how">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Bring in the chat</h3>
+            <p>Tap New Export. On iOS 26, pick a conversation and a period with the Printext Shortcut. You can also use screen recordings, screenshots or a WhatsApp chat export.</p>
+          </li>
+          <li>
+            <h3>Review it</h3>
+            <p>Tell Printext which sender is you, name the people, fix a sender or a time, and remove what doesn&rsquo;t belong. Every change is logged.</p>
+          </li>
+          <li>
+            <h3>Export and print</h3>
+            <p>Export a PDF, CSV or TXT file. Print it with AirPrint, save it to Files, or share it with your attorney.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq">
+      <div class="wrap faq">
+        <h2 id="faq">Questions</h2>
+        <details>
+          <summary>How do I export text messages to PDF without screenshots?</summary>
+          <p>On iOS 26 or later, Printext uses Apple&rsquo;s Shortcuts app: add the Printext Shortcut once, then pick a conversation and a period, such as the last 7 days, 30 days or longer. Messages from iMessage, SMS and RCS come in with their exact timestamps. On earlier versions of iOS, use screen recordings or screenshots of the conversation, which Printext reads on your iPhone.</p>
+        </details>
+        <details>
+          <summary>Will the court accept my PDF?</summary>
+          <p>Printext formats conversations for court use: a cover page, numbered messages with date, time and sender, exhibit labels, Bates numbers, page numbers and an integrity page. Whether a document is accepted is up to the court and your attorney. Printext is not a law firm and does not give legal advice.</p>
+        </details>
+        <details>
+          <summary>Are my messages uploaded anywhere?</summary>
+          <p>No. Printext has no account, no servers and no analytics. Reading, review and export all happen on your iPhone, and your conversation never leaves it unless you share the file yourself.</p>
+        </details>
+        <details>
+          <summary>Can I export WhatsApp chats?</summary>
+          <p>Yes. Use Export Chat in WhatsApp and open the file in Printext, with or without media.</p>
+        </details>
+        <details>
+          <summary>How much does Printext cost?</summary>
+          <p>Importing, review and a full preview with a watermark are free, and you can export up to 20 messages free. For more, the 7-Day Case Pass is $9.99 for unlimited exports for 7 days and does not renew. Pro Annual is $39.99 per year and renews until you cancel; Lifetime is $59.99, paid once. Prices are in US dollars and vary by country.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div class="wrap">
+        <p>Print your text messages in minutes.</p>
+        <a class="badge" href="https://apps.apple.com/app/apple-store/id6839754952?pt=129679964&amp;ct=printext-web&amp;mt=8"><img src="img/app-store-badge.svg" width="180" height="60" loading="lazy" alt="Download on the App Store"></a>
+      </div>
     </div>
   </main>
+
   <footer>
     <div class="wrap">
-      <a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="support.html">Support</a>
+      <nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="support.html">Support</a></nav>
+      <p>Contact: <a href="mailto:info@hemenhesap.com">info@hemenhesap.com</a></p>
+      <p>Printext is not affiliated with Apple or WhatsApp. Apple, the Apple logo, iPhone and iMessage are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. WhatsApp is a trademark of WhatsApp LLC.</p>
       <p>&copy; 2026 Mehmet Agâh Çiçek</p>
     </div>
   </footer>

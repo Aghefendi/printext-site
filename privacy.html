@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Privacy Policy – Printext</title>
-  <meta name="description" content="How Printext handles your information: your conversations stay on your iPhone.">
+  <meta name="description" content="How Printext handles your information: your conversations and log entries stay on your iPhone.">
   <style>
 :root {
   --bg: #f8f7f4; --text: #1c1f23; --muted: #5c636b; --card: #ffffff;
@@ -53,15 +53,15 @@ footer a { margin-right: 18px; }
   <main>
     <div class="wrap">
 <h1>Printext Privacy Policy</h1>
-<p><strong>Effective date:</strong> November 30, 2026</p>
+<p><strong>Effective date:</strong> December 5, 2026</p>
 <p>Printext ("the app") is made by Aghefendi ("we"). This policy explains what happens to your information when you use Printext on iPhone.</p>
 <h2>The short version</h2>
 <ul><li>
-<strong>The app does not collect any data.</strong> Printext has no account, no servers, no analytics and no advertising. To count sales, we receive purchase records from Apple that do not include your name, contact details or payment details (see Purchases).
+<strong>The app does not collect any data.</strong> Printext has no account, no servers of its own, no analytics and no advertising. To count sales, we receive purchase records from Apple that do not include your name, contact details or payment details (see Purchases).
 </li><li>
-<strong>Your conversations stay on your iPhone.</strong> Importing, reviewing and creating documents all happen on your device. Nothing is uploaded to us or to anyone else.
+<strong>Your conversations and log entries stay on your iPhone.</strong> Importing, reviewing, logging and creating documents all happen on your device. Your messages, and the words, photos, names and location in your log, are never uploaded to us or to anyone else. Sealing a log entry sends only its fingerprint to a timestamp service (see Timestamps).
 </li><li>
-<strong>The app uses the network only for App Store purchases,</strong> which Apple handles.
+<strong>The app uses the network only for App Store purchases,</strong> which Apple handles, <strong>and to timestamp the fingerprints of log entries,</strong> which you can turn off. Exporting messages never uses the network.
 </li><li>
 <strong>We do not sell or share personal information.</strong>
 </li></ul>
@@ -72,10 +72,12 @@ the messages you imported, the participants' names and numbers, and the correcti
 </li><li>
 the source material you chose: Shortcut records, screenshots or frames from a screen recording, or a WhatsApp export and its media;
 </li><li>
-the documents you exported (PDF, CSV, TXT) and a record of each export (date, type and a SHA-256 fingerprint).
+the documents you exported (PDF, CSV, TXT) and a record of each export (date, type and a SHA-256 fingerprint);
+</li><li>
+your logs: each entry's text, category, the people you tagged, the place name you typed, its location if you added one, its attachments (photos, videos, voice memos and files), corrections, its seal and its timestamp.
 </li></ul>
-<p>These files are protected with iOS Data Protection and are readable only when your iPhone is unlocked. The temporary working files Printext uses while it reads a screen recording or screenshots, and the temporary copies of a chat you share with it from WhatsApp, stay readable from the first time you unlock your iPhone after it restarts, so a reading can finish while your phone is locked. Printext deletes them when it is done with them; if a reading or an import is interrupted, it deletes the files left behind when it starts again later. Your case files are part of your device backup (for example iCloud Backup, if you turned it on); that backup is handled by Apple under your Apple Account settings, and we have no access to it.</p>
-<p>You can delete a case in the app at any time. Deleting the app deletes everything it stored.</p>
+<p>These files are protected with iOS Data Protection and are readable only when your iPhone is unlocked. The temporary working files Printext uses while it reads a screen recording or screenshots, and the temporary copies of a chat you share with it from WhatsApp, stay readable from the first time you unlock your iPhone after it restarts, so a reading can finish while your phone is locked. Printext deletes them when it is done with them; if a reading or an import is interrupted, it deletes the files left behind when it starts again later. Your case files and logs are part of your device backup (for example iCloud Backup, if you turned it on); that backup is handled by Apple under your Apple Account settings, and we have no access to it.</p>
+<p>You can delete a case or a whole log in the app at any time. Single entries in a log can't be deleted, so the log stays tamper-evident. Deleting the app deletes everything it stored.</p>
 <h2>Messages</h2>
 <p>Apps on iPhone cannot read the Messages app. Printext receives messages only when <strong>you</strong> run the Printext Shortcut in Apple's Shortcuts app:</p>
 <ul><li>
@@ -92,6 +94,31 @@ Screenshots and screen recordings are chosen with the iOS photo picker. Printext
 WhatsApp exports and other files are read only when you open them in Printext.
 </li><li>
 Text in images is recognized on your iPhone with Apple's on-device Vision framework.
+</li><li>
+In a log entry, photos from your library are chosen with the same picker, and files with the iOS file picker. Printext marks them "Not captured in Printext".
+</li></ul>
+<h2>Camera, microphone and location</h2>
+<p>Printext asks for these only for log entries, and only when you use them:</p>
+<ul><li>
+<strong>Camera:</strong> to take a photo or video for a log entry. iOS asks the first time you tap the camera button.
+</li><li>
+<strong>Microphone:</strong> to record a voice memo, or the sound of a video you take, for a log entry. iOS asks the first time you tap Voice or record a video.
+</li><li>
+<strong>Location (optional):</strong> to add where a log entry happened, while you use the app. Printext saves only the latitude, longitude and accuracy with the entry, on your iPhone. It does not look up an address; a place name is only what you type. Your location is never sent to any server.
+</li></ul>
+<p>You can change these permissions at any time in your iPhone's Settings &gt; Printext.</p>
+<h2>Timestamps (log entries)</h2>
+<p>When you save a log entry, Printext seals it. If <strong>Independent timestamps</strong> is on in Printext's Settings (it is on by default), Printext asks a public timestamp authority to timestamp the entry (RFC 3161):</p>
+<ul><li>
+The request contains only the entry's fingerprint, a 32-byte SHA-256 hash, and a random number that matches the reply to the request. A fingerprint can't be turned back into the entry and does not identify you. Your words, photos, videos, voice memos, files, names and location are never sent.
+</li><li>
+The authority returns a signed timestamp, which Printext stores with the entry on your iPhone.
+</li><li>
+Printext uses FreeTSA (<a href="https://freetsa.org">freetsa.org</a>) over HTTPS. If FreeTSA can't be reached or doesn't return a valid timestamp, Printext sends the same 32-byte fingerprint to DigiCert's timestamp service (timestamp.digicert.com) instead. That service is reached over plain HTTP; the timestamp it returns is signed.
+</li><li>
+Like any server, a timestamp authority sees the IP address a request comes from. FreeTSA's <a href="https://freetsa.org/freetsa.html">usage policy</a>, as we read it on December 4, 2026, says it keeps no general service log and does not store the fingerprints it timestamps, and that it records requesting IP addresses only to detect and investigate abuse. We and our partners do not receive or store your IP address or your fingerprints.
+</li><li>
+If you turn Independent timestamps off, entries you save while it is off are not sent.
 </li></ul>
 <h2>Purchases</h2>
 <p>Purchases are made through the App Store and processed by Apple. Printext checks your purchases on your device with Apple's StoreKit. We do not receive your name, email address or payment details. Apple gives developers sales reports that do not identify you. When you buy, renew or get a refund, Apple also sends us a record of that transaction (product, price, currency, date, country and Apple's transaction number) through RevenueCat, a service we use to count sales. These records do not include your name, email address, payment details or anything from your conversations, and Printext sends nothing to RevenueCat from your iPhone. RevenueCat handles them for us under its <a href="https://www.revenuecat.com/privacy">privacy policy</a>.</p>

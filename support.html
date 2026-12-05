@@ -53,7 +53,7 @@ footer a { margin-right: 18px; }
   <main>
     <div class="wrap">
 <h1>Printext Support</h1>
-<p>Printext turns a text conversation into a PDF, CSV or TXT file on your iPhone. Nothing is uploaded.</p>
+<p>Printext turns a text conversation into a PDF, CSV or TXT file on your iPhone, and keeps a sealed log of what happens. Your conversations and log entries never leave your iPhone; sealing a log entry sends only its fingerprint to a timestamp service.</p>
 <p><strong>Contact:</strong> <a href="mailto:info@hemenhesap.com">info@hemenhesap.com</a>. We usually answer within two business days. Please include your iPhone model and iOS version (Printext adds them when you tap <strong>Settings &gt; Contact Support</strong>). Do not send conversations unless you want us to see them.</p>
 <p>Printext formats conversations for court use. It is not a law firm and does not give legal advice.</p>
 <h2>Getting started</h2>
@@ -77,11 +77,11 @@ Preview it, then <strong>Export</strong>.
 <h3>Why do I need a Shortcut?</h3>
 <p>iPhone does not let apps read the Messages app. Apple's Shortcuts app can, with your permission. The Printext Shortcut finds the messages of the period you choose and hands them to Printext. You add it once with one tap: <strong>New Export &gt; From Messages &gt; Add Shortcut</strong>, then <strong>Add Shortcut</strong> in Shortcuts.</p>
 <h3>Is my conversation uploaded?</h3>
-<p>No. Everything happens on your iPhone. Printext has no account and no servers, and it collects no data. The network is used only for App Store purchases.</p>
+<p>No. Your conversation never leaves your iPhone. Printext has no account and collects no data. Printext connects to the internet only for App Store purchases and, for log entries, to timestamp a fingerprint (see <strong>Keeping a log</strong>). Exporting messages never uses the network.</p>
 <h3>How far back can I export?</h3>
 <p>Choose <strong>Last 7 days</strong>, <strong>Last 30 days</strong>, or a longer period before you run the Shortcut. Long periods take longer, because the Shortcut goes through every message of that period on your iPhone before Printext keeps the conversation you chose. If a long period is slow, export it in parts, for example one case per month.</p>
 <h3>What does the free version include?</h3>
-<p>Unlimited import and review, a full preview with a "PREVIEW" watermark, and exports of up to 20 messages without a watermark.</p>
+<p>Unlimited import and review, a full preview with a "PREVIEW" watermark, and exports of up to 20 messages without a watermark. Keeping a log is free and unlimited, and you can export up to 10 log entries free.</p>
 <h3>What do the purchases include?</h3>
 <ul><li>
 <strong>7-Day Case Pass, $9.99:</strong> unlimited exports for 7 days. It does not renew.
@@ -106,7 +106,25 @@ Preview it, then <strong>Export</strong>.
 <h3>Which time zone does the document use?</h3>
 <p>Your iPhone's time zone, unless you choose another one in <strong>Document Settings</strong>. The cover page names it.</p>
 <h3>Can I delete my data?</h3>
-<p>Yes. Swipe a case to delete it. Deleting the app deletes everything Printext stored.</p>
+<p>Yes. Swipe a case to delete it. To delete a whole log, swipe it (or touch and hold it), tap <strong>Delete</strong>, then <strong>Delete Log</strong>. Deleting the app deletes everything Printext stored.</p>
+<h2>Keeping a log</h2>
+<h3>What is a log?</h3>
+<p>A place to write down what happens, when it happens: for a custody or co-parenting case, work, your home or anything else. Tap <strong>+</strong> in the tab bar for a new entry, or start one with Siri or Spotlight. An entry can have text, photos and videos from the camera, a voice memo, photos from your library and files, a category, the people involved and, if you want, where it happened. The date, time and time zone are recorded for you.</p>
+<h3>What does "sealed" mean?</h3>
+<p><strong>Save &amp; Seal</strong> locks the entry. A sealed entry can't be edited or deleted on its own; if something needs fixing, tap <strong>Add Correction</strong>. The correction sits next to the original, which stays as it was. Each entry is chained to the one before it, so the log is tamper-evident: Printext checks the chain and shows it if anything doesn't match.</p>
+<h3>What is sent when an entry is timestamped?</h3>
+<p>Only the entry's fingerprint: a 32-byte SHA-256 hash that can't be turned back into the entry. Your words, photos, names and location never leave your iPhone. The fingerprint goes to FreeTSA, a public timestamp authority, over HTTPS; if FreeTSA can't be reached or doesn't return a valid timestamp, the same fingerprint goes to DigiCert's timestamp service. The signed timestamp that comes back is stored with the entry. Without a connection, the entry waits and is timestamped later. You can turn this off in Settings: on the <strong>Exports</strong> tab tap the gear (<strong>Settings</strong>), then turn off <strong>Independent timestamps</strong>. Details are in our <a href="privacy.html">Privacy Policy</a>.</p>
+<h3>Why does Printext ask for the camera, microphone or location?</h3>
+<ul><li>
+<strong>Camera:</strong> to take a photo or video for a log entry. Asked only when you tap the camera button.
+</li><li>
+<strong>Microphone:</strong> to record a voice memo, or the sound of a video you take, for a log entry. Asked only when you tap Voice or record a video.
+</li><li>
+<strong>Location:</strong> optional, to add where an entry happened. It is saved only on this iPhone and never sent to any server.
+</li></ul>
+<p>Photos from your library and files don't need any permission: you pick them with the iOS pickers, and Printext marks them "Not captured in Printext".</p>
+<h3>How do I export a log?</h3>
+<p>Export a PDF formatted for court use, with a verification file that lets your attorney check the seals and timestamps without Printext. Up to 10 entries export free; for more, any purchase above unlocks exports. This is not legal advice.</p>
 <h2>Troubleshooting</h2>
 <h3>The Shortcut says it found no messages</h3>
 <ul><li>
@@ -135,7 +153,7 @@ Messages you can fix are highlighted; tap <strong>Next flagged</strong> to go th
 Possible gaps are marked in the document; record that part again as a new case.
 </li></ul>
 <h3>The paywall says prices couldn't be loaded</h3>
-<p>Check your internet connection and tap <strong>Try Again</strong>. Purchases need the App Store; everything else works offline.</p>
+<p>Check your internet connection and tap <strong>Try Again</strong>. Purchases need the App Store; everything else works offline. (Log entries saved offline are timestamped the next time you open Printext with a connection.)</p>
 <h3>My purchase is "Waiting for approval"</h3>
 <p>With Ask to Buy, a family organizer approves the purchase. You can export as soon as it is approved.</p>
     </div>
